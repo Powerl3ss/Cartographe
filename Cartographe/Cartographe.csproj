@@ -1,0 +1,23 @@
+<Project Sdk="Dalamud.NET.Sdk/15.0.0">
+  <PropertyGroup>
+    <Version>0.1.0</Version>
+    <AssemblyName>Cartographe</AssemblyName>
+    <Author>Powerl3ss</Author>
+    <Name>Cartographe</Name>
+    <Punchline>Placer les fenêtres de tous les plugins sur une grille, avec aimantation et dispositions enregistrées.</Punchline>
+    <Description>/cartographe ouvre le mode placement : chaque fenêtre de plugin reçoit un cadre et se glisse à la souris, même verrouillée. Elle se colle aux bords et au milieu de l'écran, aux autres fenêtres ou à la grille. Les dispositions s'enregistrent et s'appliquent d'un clic ou avec /cartographe Nom. Le mode peut s'ouvrir avec l'éditeur d'interface du jeu.</Description>
+    <RepoUrl>https://github.com/Powerl3ss/Cartographe</RepoUrl>
+    <Tags>hud;layout;interface;grille;grid;fenêtres;windows;placement;cartographe</Tags>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <IconUrl>https://raw.githubusercontent.com/Powerl3ss/Cartographe/main/Cartographe/images/icon.png</IconUrl>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="images\icon.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Visible>false</Visible>
+    </Content>
+  </ItemGroup>
+</Project>
