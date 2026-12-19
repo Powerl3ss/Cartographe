@@ -31,7 +31,7 @@ Chaque fenêtre de plugin affichée reçoit un cadre et son nom. La souris passe
 - **Annuler** remet toutes les fenêtres déplacées depuis l'ouverture du mode à leur place de départ.
 - **Échap** ou **Terminer** ferme le mode.
 
-Avec l'option **Ouvrir avec l'éditeur d'interface du jeu** (activée par défaut), le mode s'ouvre et se ferme avec l'éditeur du jeu : tout se place en même temps.
+Avec l'option **Ouvrir avec l'éditeur d'interface du jeu** (activée par défaut), le mode s'ouvre et se ferme avec l'éditeur du jeu : tout se place en même temps. La barre d'outils de Cartographe ne s'affiche pas alors ; la grille, l'aimant et les dispositions se règlent avec `/cartographe config`.
 
 La nouvelle position est retenue comme si la fenêtre avait été glissée à la main : elle reste en place après un redémarrage du jeu.
 

@@ -122,7 +122,9 @@ internal sealed class Editor
     internal void DrawLast()
     {
         if (!Active) return;
-        DrawToolbar();
+        // Dans l'éditeur d'interface du jeu, ses propres commandes suffisent : pas de barre d'outils en plus.
+        if (OpenedByHudEditor) toolbar = default;
+        else DrawToolbar();
         DrawOverlay();
         DrawMenus();
     }
