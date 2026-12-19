@@ -548,10 +548,13 @@ internal sealed class Editor
         ImGui.End();
     }
 
+    /// <summary>Taille des icônes de la barre d'outils : 90 % de leur taille native, comme les en-têtes des autres plugins.</summary>
+    private const float IconScale = 0.9f;
+
     private bool Tool(string id, FontAwesomeIcon icon, ref float x, float y, float size, bool active, string tip)
     {
         ImGui.SetCursorPos(new Vector2(x, y));
-        var clicked = IconButton(id, icon, size, Accent, active, tip, brightIdle: true);
+        var clicked = IconButton(id, icon, size, Accent, active, tip, brightIdle: true, px: MathF.Round(NativeIconPx() * IconScale));
         x += size;
         return clicked;
     }
