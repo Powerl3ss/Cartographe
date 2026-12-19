@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#222327"/>
+      <stop offset="1" stop-color="#222327"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9fe4ff"/>
+      <stop offset="0.45" stop-color="#3a8dff"/>
+      <stop offset="1" stop-color="#1c3fb8"/>
+    </linearGradient>
+    <linearGradient id="ink" gradientUnits="userSpaceOnUse" x1="110" y1="120" x2="400" y2="410">
+      <stop offset="0" stop-color="#7fe0ff"/>
+      <stop offset="0.5" stop-color="#3d8cff"/>
+      <stop offset="1" stop-color="#2a4fe0"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.52" r="0.5">
+      <stop offset="0" stop-color="#2f7dff" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#2f7dff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.04"/>
+    </linearGradient>
+    <clipPath id="tile"><rect x="14" y="14" width="484" height="484" rx="38"/></clipPath>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+  </defs>
+
+  <!-- Tuile sombre, reflet en diagonale dans le coin haut gauche -->
+  <rect x="14" y="14" width="484" height="484" rx="38" fill="url(#bg)"/>
+  <g clip-path="url(#tile)">
+  </g>
+  <rect x="14" y="14" width="484" height="484" rx="38" fill="none" stroke="url(#rim)" stroke-width="7"/>
+  <rect x="22" y="22" width="468" height="468" rx="31" fill="none" stroke="#000" stroke-opacity="0.55" stroke-width="3"/>
+
+  <!-- Bulles au trait, en dégradé de bleu, avec un léger halo -->
+  <g id="art" transform="translate(62 77)">
+    <!-- boussole : cercle au trait, aiguille pleine en losange, trou au centre -->
+    <circle cx="194.5" cy="179.5" r="128" fill="none" stroke="url(#ink)" stroke-width="23"/>
+    <path d="M263 111 L218.5 199.5 L126 248 L174 157.5 Z" fill="url(#ink)" stroke="url(#ink)" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="194.5" cy="179.5" r="13" fill="#222327"/>
+  </g>
+</svg>
