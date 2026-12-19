@@ -1,1 +1,36 @@
-[]
+[
+  {
+    "Author": "Powerl3ss",
+    "Name": "Cartographe",
+    "InternalName": "Cartographe",
+    "AssemblyVersion": "0.1.0.0",
+    "Description": "/cartographe ouvre le mode placement : chaque fenêtre de plugin reçoit un cadre et se glisse à la souris, même verrouillée. Elle se colle aux bords et au milieu de l'écran, aux autres fenêtres ou à la grille. Les dispositions s'enregistrent et s'appliquent d'un clic ou avec /cartographe Nom. Le mode peut s'ouvrir avec l'éditeur d'interface du jeu.",
+    "ApplicableVersion": "any",
+    "RepoUrl": "https://github.com/Powerl3ss/Cartographe",
+    "Tags": [
+      "hud",
+      "layout",
+      "interface",
+      "grille",
+      "grid",
+      "fenêtres",
+      "windows",
+      "placement",
+      "cartographe"
+    ],
+    "DalamudApiLevel": 15,
+    "LoadRequiredState": 0,
+    "LoadSync": false,
+    "CanUnloadAsync": false,
+    "LoadPriority": 0,
+    "Punchline": "Placer les fenêtres de tous les plugins sur une grille, avec aimantation et dispositions enregistrées.",
+    "AcceptsFeedback": true,
+    "DownloadLinkInstall": "https://github.com/Powerl3ss/Cartographe/releases/latest/download/latest.zip",
+    "DownloadLinkTesting": "https://github.com/Powerl3ss/Cartographe/releases/latest/download/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/Powerl3ss/Cartographe/releases/latest/download/latest.zip",
+    "IconUrl": "https://raw.githubusercontent.com/Powerl3ss/Cartographe/main/Cartographe/images/icon.png",
+    "IsHide": false,
+    "IsTestingExclusive": false,
+    "LastUpdate": 1797647156
+  }
+]
