@@ -1,6 +1,6 @@
 <Project Sdk="Dalamud.NET.Sdk/15.0.0">
   <PropertyGroup>
-    <Version>0.1.4</Version>
+    <Version>0.1.5</Version>
     <AssemblyName>Cartographe</AssemblyName>
     <Author>Powerl3ss</Author>
     <Name>Cartographe</Name>
