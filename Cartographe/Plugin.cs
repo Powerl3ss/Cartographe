@@ -108,6 +108,8 @@ public sealed class Plugin : IDalamudPlugin
 
     internal void ToggleSettings() => settings.Toggle();
 
+    internal void CloseSettings() => settings.IsOpen = false;
+
     internal void ToggleEditor() => Editor.Toggle(byHudEditor: false);
 
     private void Draw()
