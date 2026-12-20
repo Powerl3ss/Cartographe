@@ -88,7 +88,7 @@ public sealed class Plugin : IDalamudPlugin
     public Plugin()
     {
         Config = Pi.GetPluginConfig() as Configuration ?? new();
-        Tip.AccentProvider = () => Config.AccentColor;
+        Tip.Fonts.Init(Pi.UiBuilder.FontAtlas);
         Editor = new Editor(this);
         settings = new SettingsWindow(this);
         windows.AddWindow(settings);
@@ -157,6 +157,7 @@ public sealed class Plugin : IDalamudPlugin
 
     public void Dispose()
     {
+        Tip.Fonts.Dispose();
         Addons.UnregisterListener(AddonEvent.PostSetup, HudEditor, OnHudEditorOpened);
         Addons.UnregisterListener(AddonEvent.PreFinalize, HudEditor, OnHudEditorClosed);
         Pi.UiBuilder.Draw -= Draw;

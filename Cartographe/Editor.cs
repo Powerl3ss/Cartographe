@@ -25,7 +25,7 @@ internal sealed class Editor
 
     private readonly Plugin plugin;
     private Configuration Cfg => plugin.Config;
-    private Vector4 Accent => Cfg.AccentColor with { W = 1f };
+    private static Vector4 Accent => Tip.Mist;
 
     internal bool Active { get; private set; }
     internal bool OpenedByHudEditor { get; private set; }
@@ -122,6 +122,8 @@ internal sealed class Editor
     internal void DrawLast()
     {
         if (!Active) return;
+        // Barre d'outils, noms et repères en Inter, comme le reste des plugins.
+        using var font = Tip.Fonts.Push(false, ImGui.GetFontSize());
         // Dans l'éditeur d'interface du jeu, ses propres commandes suffisent : pas de barre d'outils en plus.
         if (OpenedByHudEditor) toolbar = default;
         else DrawToolbar();
@@ -389,7 +391,7 @@ internal sealed class Editor
         }
 
         // Les deux axes du milieu de l'écran, dans la couleur d'accent.
-        var center = Col(Accent with { W = 0.35f * opacity });
+        var center = Col(Tip.Mist with { W = 0.30f * opacity });
         var c = screen.Center;
         drawList.AddLine(new Vector2(c.X, screen.Min.Y), new Vector2(c.X, screen.Max.Y), center, 1f);
         drawList.AddLine(new Vector2(screen.Min.X, c.Y), new Vector2(screen.Max.X, c.Y), center, 1f);
@@ -400,7 +402,7 @@ internal sealed class Editor
     {
         var drawList = ImGui.GetForegroundDrawList();
         var screen = Screen;
-        var rounding = 6f * S;
+        var rounding = 0f;
 
         foreach (var t in targets)
         {
@@ -408,19 +410,19 @@ internal sealed class Editor
             var chosen = selected == t.Name;
             var imposed = Imposed.Contains(t.Name);
             var color = imposed ? Danger with { W = hot ? 0.95f : 0.65f }
-                      : hot ? Accent with { W = 0.95f }
-                      : chosen ? Accent with { W = 0.70f }
+                      : hot ? Tip.Mist
+                      : chosen ? Tip.Mist with { W = 0.70f }
                       : new Vector4(1f, 1f, 1f, 0.30f);
             var min = t.Box.Min - new Vector2(1f);
             var max = t.Box.Max + new Vector2(1f);
-            if (hot) drawList.AddRectFilled(min, max, Col((imposed ? Danger : Accent) with { W = 0.08f }), rounding);
-            drawList.AddRect(min, max, Col(color), rounding, ImDrawFlags.None, hot || chosen ? 2f * S : 1f * S);
+            if (hot) drawList.AddRectFilled(min, max, Col((imposed ? Danger : Tip.Mist) with { W = 0.08f }), rounding);
+            drawList.AddRect(min, max, Col(color), rounding, ImDrawFlags.None, hot || chosen ? MathF.Max(1f, MathF.Round(2f * S)) : 1f);
             Label(drawList, t, color, imposed, screen);
         }
 
         if (drag is { } d && snap is { } current)
         {
-            var guide = Col(Accent with { W = 0.90f });
+            var guide = Col(Tip.Mist with { W = 0.90f });
             foreach (var g in current.Guides)
                 drawList.AddLine(g.From, g.To, guide, MathF.Max(1f, MathF.Round(1.5f * S)));
             var target = targets.Find(t => t.Handle == d.Handle);
@@ -461,8 +463,8 @@ internal sealed class Editor
         var size = ImGui.CalcTextSize(text) + pad * 2f;
         var min = new Vector2(MathF.Round(alignRight ? at.X - size.X : at.X), MathF.Round(at.Y));
         var max = min + size;
-        drawList.AddRectFilled(min, max, Col(Tip.Background), 6f * S);
-        drawList.AddRect(min, max, Col(Tip.Border), 6f * S);
+        drawList.AddRectFilled(min, max, Col(Tip.Background));
+        drawList.AddRect(min, max, Col(Tip.Border), 0f, ImDrawFlags.None, 1f);
         drawList.AddText(min + pad, Col(textColor), text);
     }
 
@@ -488,11 +490,11 @@ internal sealed class Editor
         ImGui.SetNextWindowPos(viewport.Pos + new Vector2(viewport.Size.X / 2f, 56f * S), ImGuiCond.FirstUseEver, new Vector2(0.5f, 0f));
         ImGui.SetNextWindowSize(new Vector2(width, height), ImGuiCond.Always);
         using var style = ImRaii.PushStyle(ImGuiStyleVar.WindowPadding, Vector2.Zero)
-                                .Push(ImGuiStyleVar.WindowRounding, 12f * S)
+                                .Push(ImGuiStyleVar.WindowRounding, 0f)
                                 .Push(ImGuiStyleVar.WindowBorderSize, 1f)
                                 .Push(ImGuiStyleVar.WindowMinSize, Vector2.One);
         using var colors = ImRaii.PushColor(ImGuiCol.WindowBg, WindowBg with { W = 0.94f })
-                                 .Push(ImGuiCol.Border, new Vector4(1f, 1f, 1f, 0.12f));
+                                 .Push(ImGuiCol.Border, Tip.Rule);
         const ImGuiWindowFlags flags = ImGuiWindowFlags.NoTitleBar | ImGuiWindowFlags.NoResize | ImGuiWindowFlags.NoCollapse |
                                        ImGuiWindowFlags.NoScrollbar | ImGuiWindowFlags.NoScrollWithMouse |
                                        ImGuiWindowFlags.NoFocusOnAppearing | ImGuiWindowFlags.NoDocking | ImGuiWindowFlags.NoNav;
@@ -561,9 +563,9 @@ internal sealed class Editor
 
     private static float Divider(ImDrawListPtr drawList, Vector2 origin, float x, float width, float axis, float button)
     {
+        // Filet vertical sur toute la hauteur de la barre, comme entre les cases de l'en-tête des HUD.
         var lineX = MathF.Round(x + width / 2f);
-        var half = MathF.Round(button * 0.32f);
-        drawList.AddLine(origin + new Vector2(lineX, axis - half), origin + new Vector2(lineX, axis + half), Col(new Vector4(1f, 1f, 1f, 0.12f)), 1f);
+        drawList.AddRectFilled(origin + new Vector2(lineX, 0f), origin + new Vector2(lineX + 1f, MathF.Round(axis * 2f)), Col(Tip.Rule));
         return x + width;
     }
 
