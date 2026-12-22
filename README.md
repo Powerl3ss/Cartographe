@@ -49,6 +49,10 @@ Cartographe déplace les fenêtres de tous les plugins, mais certaines ne se lai
 
 Les fenêtres ancrées les unes dans les autres, les menus et les infobulles sont laissés de côté. Une fenêtre inutile à placer peut être ignorée (clic droit, ou réglages → Fenêtres).
 
+## Thèmes
+
+Réglages → **Apparence** → **Thème** : **Carbone** (sombre, angles droits, ambre) ou **Observatoire** (presque noir, coins arrondis, vert et violet). **Appliquer à** choisit si le thème vaut pour tous les plugins Powerl3ss ou pour celui-ci seulement. Les tailles restent les mêmes.
+
 ## Développement
 
 Avec le SDK .NET 10 et les bibliothèques de Dalamud 15 dans le dossier de développement de XIVLauncher :
