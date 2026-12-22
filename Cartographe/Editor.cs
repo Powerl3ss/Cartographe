@@ -123,7 +123,7 @@ internal sealed class Editor
     {
         if (!Active) return;
         // Barre d'outils, noms et repères en Inter, comme le reste des plugins.
-        using var font = Tip.Fonts.Push(false, ImGui.GetFontSize());
+        using var font = Tip.Fonts.Push(true, ImGui.GetFontSize());
         // Dans l'éditeur d'interface du jeu, ses propres commandes suffisent : pas de barre d'outils en plus.
         if (OpenedByHudEditor) toolbar = default;
         else DrawToolbar();
