@@ -131,6 +131,7 @@ public sealed class Plugin : IDalamudPlugin
             case "config":
             case "reglages":
             case "réglages":
+            case "settings":
                 ToggleSettings();
                 break;
             default:
