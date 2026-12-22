@@ -135,38 +135,42 @@ internal sealed class SettingsWindow(Plugin plugin) : SettingsPanel("Cartographe
 
     // ------------------------------------------------------------------ Fenêtres
 
+    // Hors du placement, les fenêtres à l'écran sont relues une fois par seconde.
+    private List<Target> onScreen = new();
+    private DateTime lastScan = DateTime.MinValue;
+
+    /// <summary>Une seule liste : les fenêtres à l'écran, et celles qui sont ignorées même si elles sont fermées.</summary>
     private void Windows()
     {
         var editor = plugin.Editor;
-        Group("Fenêtres repérées");
-        if (!editor.Active) Note("La liste se remplit pendant le placement.");
-        foreach (var t in editor.Targets)
+        if (Drawing && (DateTime.UtcNow - lastScan).TotalSeconds > 1d)
         {
-            ImGui.PushID(t.Name);
-            var imposed = editor.Imposed.Contains(t.Name);
-            if (Begin(t.Label, imposed ? "Sa position est imposée par son plugin : elle ne peut pas être déplacée." : "Désactivée, la fenêtre est ignorée : plus de cadre, et elle ne se déplace plus.",
+            lastScan = DateTime.UtcNow;
+            onScreen = editor.Visible();
+        }
+        var rows = onScreen.Where(t => !Cfg.Ignored.Contains(t.Name)).Select(t => (t.Name, t.Label))
+            .Concat(Cfg.Ignored.Select(name => (Name: name, Label: Display(name))))
+            .DistinctBy(r => r.Name)
+            .OrderBy(r => r.Label, StringComparer.CurrentCultureIgnoreCase).ThenBy(r => r.Name, StringComparer.Ordinal)
+            .ToList();
+
+        Group("Fenêtres à placer", Cfg.Ignored.Count switch { 0 => "", 1 => "1 ignorée", _ => $"{Cfg.Ignored.Count} ignorées" });
+        if (rows.Count == 0) Note("Aucune fenêtre de plugin à l'écran.");
+        foreach (var (name, label) in rows)
+        {
+            ImGui.PushID(name);
+            var imposed = editor.Imposed.Contains(name);
+            if (Begin(label, imposed ? "Sa position est imposée par son plugin : elle ne peut pas être déplacée." : "Désactivée, la fenêtre est ignorée : plus de cadre, et elle ne se déplace plus.",
                       detail: imposed ? "position imposée par son plugin" : null))
             {
-                var shown = !Cfg.Ignored.Contains(t.Name);
+                var shown = !Cfg.Ignored.Contains(name);
                 if (SwitchControl("##suivie", shown))
                 {
-                    if (shown) Cfg.Ignored.Add(t.Name); else Cfg.Ignored.Remove(t.Name);
+                    if (shown) Cfg.Ignored.Add(name); else Cfg.Ignored.Remove(name);
                     Touch();
                 }
                 End();
             }
-            ImGui.PopID();
-        }
-
-        Group("Fenêtres ignorées", Cfg.Ignored.Count == 0 ? "aucune" : Cfg.Ignored.Count.ToString());
-        foreach (var name in Cfg.Ignored.ToList())
-        {
-            ImGui.PushID(name);
-            Command(Display(name), "La fenêtre pourra de nouveau être placée.", "Rétablir", () =>
-            {
-                Cfg.Ignored.Remove(name);
-                Touch();
-            });
             ImGui.PopID();
         }
     }

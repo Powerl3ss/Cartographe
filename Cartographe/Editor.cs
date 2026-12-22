@@ -31,7 +31,6 @@ internal sealed class Editor
     internal bool OpenedByHudEditor { get; private set; }
 
     /// <summary>Fenêtres repérées à l'image en cours, de la plus éloignée à la plus proche.</summary>
-    internal IReadOnlyList<Target> Targets => targets;
     private List<Target> targets = new();
 
     private sealed record Drag(nint Handle, string Name, Vector2 Grab, Vector2 Size);
@@ -63,6 +62,9 @@ internal sealed class Editor
         name.Contains("###Powerl3ssEditorCartographe", StringComparison.Ordinal);
 
     private bool Excluded(string name) => name == GrabName || Own(name) || Cfg.Ignored.Contains(name);
+
+    /// <summary>Les fenêtres à l'écran, pour la liste des réglages.</summary>
+    internal List<Target> Visible() => Scanner.Scan(Excluded);
 
     internal void Toggle(bool byHudEditor)
     {
