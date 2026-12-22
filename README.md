@@ -43,7 +43,7 @@ Une disposition retient la place des fenêtres affichées. Elle s'enregistre et 
 
 Cartographe déplace les fenêtres de tous les plugins, mais certaines ne se laissent pas faire :
 
-- une fenêtre dont le plugin impose la position à chaque image revient aussitôt à sa place. Son cadre passe en rouge avec la mention « position imposée par son plugin » ;
+- une fenêtre dont le plugin impose la position à chaque image revient aussitôt à sa place. Son cadre passe en ambre avec la mention « position imposée par son plugin » ;
 - les dessins posés directement sur le décor (marqueurs, cercles, textes flottants) ne sont pas des fenêtres : rien à saisir ;
 - une disposition reconnaît les fenêtres par leur nom interne. Si un plugin le change dans une mise à jour, sa place est à refaire.
 

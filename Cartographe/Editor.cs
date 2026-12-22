@@ -366,7 +366,7 @@ internal sealed class Editor
         var screen = Screen;
         var dim = Math.Clamp(Cfg.Dim, 0f, 0.8f);
         if (dim > 0.001f)
-            drawList.AddRectFilled(screen.Min, screen.Max, Col(new Vector4(0f, 0f, 0f, dim)));
+            drawList.AddRectFilled(screen.Min, screen.Max, Col(Tip.Shadow with { W = dim }));
 
         if (!Cfg.Grid || !Cfg.ShowGrid) return;
         var cell = Math.Clamp(Cfg.GridSize, 4f, 128f);
@@ -429,7 +429,7 @@ internal sealed class Editor
             if (target != null)
             {
                 var rel = target.Box.Min - screen.Min;
-                Pill(drawList, $"X {rel.X:0}   Y {rel.Y:0}", target.Box.Max + new Vector2(-1f, 6f * S), alignRight: true, TextMain);
+                Pill(drawList, $"X {rel.X:0}   Y {rel.Y:0}", target.Box.Max + new Vector2(-1f, Tip.R(6f)), alignRight: true, TextMain);
             }
         }
 
@@ -438,7 +438,7 @@ internal sealed class Editor
             ? "Glisser une fenêtre de plugin pour la déplacer · Alt : sans aimant · Flèches : au pixel près"
             : "Glisser une fenêtre pour la déplacer · Alt : sans aimant · Flèches : au pixel près · Échap : terminer";
         var size = ImGui.CalcTextSize(help);
-        var pos = new Vector2(screen.Center.X - size.X / 2f, screen.Max.Y - size.Y - 28f * S);
+        var pos = new Vector2(screen.Center.X - size.X / 2f, screen.Max.Y - size.Y - Tip.R(28f));
         Text(drawList, pos, TextDim with { W = 0.9f }, help, 0.9f);
     }
 
@@ -446,20 +446,20 @@ internal sealed class Editor
     private void Label(ImDrawListPtr drawList, Target t, Vector4 color, bool imposed, Box screen)
     {
         var text = imposed ? $"{t.Label} · position imposée par son plugin" : t.Label;
-        var pad = new Vector2(7f, 3f) * S;
+        var pad = new Vector2(Tip.R(7f), Tip.R(3f));
         var lineH = ImGui.GetTextLineHeight();
         var pillH = lineH + pad.Y * 2f;
-        var room = MathF.Max(t.Box.Size.X, 140f * S) - pad.X * 2f;
+        var room = MathF.Max(t.Box.Size.X, Tip.R(140f)) - pad.X * 2f;
         text = Fit(text, room);
-        var y = t.Box.Min.Y - pillH - 4f * S;
-        if (y < screen.Min.Y) y = t.Box.Min.Y + 4f * S;
+        var y = t.Box.Min.Y - pillH - Tip.R(4f);
+        if (y < screen.Min.Y) y = t.Box.Min.Y + Tip.R(4f);
         var x = t.Box.Min.X;
         Pill(drawList, text, new Vector2(x, y), alignRight: false, imposed ? Danger : color with { W = 1f });
     }
 
     private static void Pill(ImDrawListPtr drawList, string text, Vector2 at, bool alignRight, Vector4 textColor)
     {
-        var pad = new Vector2(7f, 3f) * S;
+        var pad = new Vector2(Tip.R(7f), Tip.R(3f));
         var size = ImGui.CalcTextSize(text) + pad * 2f;
         var min = new Vector2(MathF.Round(alignRight ? at.X - size.X : at.X), MathF.Round(at.Y));
         var max = min + size;
@@ -474,17 +474,17 @@ internal sealed class Editor
     {
         var viewport = ImGui.GetMainViewport();
         var lineH = ImGui.GetTextLineHeight();
-        var button = MathF.Round(lineH + 8f * S);
-        var gap = 2f * S;
-        var edge = 8f * S;
-        var height = MathF.Round(button + 12f * S);
+        var button = MathF.Round(lineH + Tip.R(8f));
+        var gap = Tip.R(2f);
+        var edge = Tip.R(8f);
+        var height = MathF.Round(button + Tip.R(12f));
         var axis = MathF.Round(height / 2f);
         var sizeText = $"{Math.Clamp(Cfg.GridSize, 4f, 128f):0} px";
         var sizeW = MathF.Round(ImGui.CalcTextSize("128 px").X);
         var finish = "Terminer";
-        var finishW = MathF.Round(ImGui.CalcTextSize(finish).X + 24f * S);
-        var divider = 12f * S;
-        var width = edge + button * 2f + gap + divider + button + 6f * S + sizeW + 6f * S + button + divider +
+        var finishW = MathF.Round(ImGui.CalcTextSize(finish).X + Tip.R(24f));
+        var divider = Tip.R(12f);
+        var width = edge + button * 2f + gap + divider + button + Tip.R(6f) + sizeW + Tip.R(6f) + button + divider +
                     button * 3f + gap * 2f + divider + finishW + edge;
 
         ImGui.SetNextWindowPos(viewport.Pos + new Vector2(viewport.Size.X / 2f, 56f * S), ImGuiCond.FirstUseEver, new Vector2(0.5f, 0f));
@@ -519,12 +519,12 @@ internal sealed class Editor
             {
                 if (Tool("##moins", FontAwesomeIcon.Minus, ref x, buttonY, button, false, "Carreaux plus petits"))
                     Flip(() => Cfg.GridSize = Math.Clamp(Cfg.GridSize - 4f, 4f, 128f));
-                x += 6f * S;
+                x += Tip.R(6f);
                 var textW = ImGui.CalcTextSize(sizeText).X;
                 var textPos = new Vector2(x + (sizeW - textW) / 2f, axis - CapMiddle());
                 drawList.AddText(origin + new Vector2(MathF.Round(textPos.X), MathF.Round(textPos.Y)),
                                  Col(Cfg.Grid ? TextMain : TextDim), sizeText);
-                x += sizeW + 6f * S;
+                x += sizeW + Tip.R(6f);
                 if (Tool("##plus", FontAwesomeIcon.Plus, ref x, buttonY, button, false, "Carreaux plus grands"))
                     Flip(() => Cfg.GridSize = Math.Clamp(Cfg.GridSize + 4f, 4f, 128f));
             }
@@ -550,13 +550,10 @@ internal sealed class Editor
         ImGui.End();
     }
 
-    /// <summary>Taille des icônes de la barre d'outils : 90 % de leur taille native, comme les en-têtes des autres plugins.</summary>
-    private const float IconScale = 0.9f;
-
     private bool Tool(string id, FontAwesomeIcon icon, ref float x, float y, float size, bool active, string tip)
     {
         ImGui.SetCursorPos(new Vector2(x, y));
-        var clicked = IconButton(id, icon, size, Accent, active, tip, brightIdle: true, px: MathF.Round(NativeIconPx() * IconScale));
+        var clicked = IconButton(id, icon, size, Accent, active, tip, brightIdle: true, px: Tip.HeaderIconPx);
         x += size;
         return clicked;
     }

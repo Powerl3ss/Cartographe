@@ -62,7 +62,6 @@ public sealed class Configuration : IPluginConfiguration
     // --- Apparence ---
     public float GridOpacity { get; set; } = 0.50f;
     public float Dim { get; set; } = 0.20f;
-    public Vector4 AccentColor { get; set; } = new(0.30f, 0.65f, 1.00f, 1.00f);
 }
 
 public sealed class Plugin : IDalamudPlugin
