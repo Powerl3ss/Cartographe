@@ -373,8 +373,8 @@ internal sealed class Editor
         var opacity = Math.Clamp(Cfg.GridOpacity, 0f, 1f);
         // Trop serrées, les lignes fines brouillent l'écran : seules les lignes marquées restent.
         var fine = cell >= 8f;
-        var minor = Col(new Vector4(1f, 1f, 1f, 0.07f * opacity));
-        var major = Col(new Vector4(1f, 1f, 1f, 0.16f * opacity));
+        var minor = Col(Tip.Mist with { W = 0.07f * opacity });
+        var major = Col(Tip.Mist with { W = 0.16f * opacity });
         var index = 0;
         for (var x = screen.Min.X; x <= screen.Max.X; x += cell, index++)
         {
@@ -412,7 +412,7 @@ internal sealed class Editor
             var color = imposed ? Danger with { W = hot ? 0.95f : 0.65f }
                       : hot ? Tip.Mist
                       : chosen ? Tip.Mist with { W = 0.70f }
-                      : new Vector4(1f, 1f, 1f, 0.30f);
+                      : Tip.Mist with { W = 0.30f };
             var min = t.Box.Min - new Vector2(1f);
             var max = t.Box.Max + new Vector2(1f);
             if (hot) drawList.AddRectFilled(min, max, Col((imposed ? Danger : Tip.Mist) with { W = 0.08f }), rounding);
@@ -493,7 +493,7 @@ internal sealed class Editor
                                 .Push(ImGuiStyleVar.WindowRounding, 0f)
                                 .Push(ImGuiStyleVar.WindowBorderSize, 1f)
                                 .Push(ImGuiStyleVar.WindowMinSize, Vector2.One);
-        using var colors = ImRaii.PushColor(ImGuiCol.WindowBg, WindowBg with { W = 0.94f })
+        using var colors = ImRaii.PushColor(ImGuiCol.WindowBg, Tip.Background)
                                  .Push(ImGuiCol.Border, Tip.Rule);
         const ImGuiWindowFlags flags = ImGuiWindowFlags.NoTitleBar | ImGuiWindowFlags.NoResize | ImGuiWindowFlags.NoCollapse |
                                        ImGuiWindowFlags.NoScrollbar | ImGuiWindowFlags.NoScrollWithMouse |
