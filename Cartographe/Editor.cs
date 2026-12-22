@@ -462,10 +462,10 @@ internal sealed class Editor
         var pad = new Vector2(Tip.R(7f), Tip.R(3f));
         var size = ImGui.CalcTextSize(text) + pad * 2f;
         var min = new Vector2(MathF.Round(alignRight ? at.X - size.X : at.X), MathF.Round(at.Y));
-        var max = min + size;
+        var max = min + new Vector2(MathF.Round(size.X), MathF.Round(size.Y));
         drawList.AddRectFilled(min, max, Col(Tip.Background));
         drawList.AddRect(min, max, Col(Tip.Border), 0f, ImDrawFlags.None, 1f);
-        drawList.AddText(min + pad, Col(textColor), text);
+        drawList.AddText(Tip.CenterText(min, max, text), Col(textColor), text);
     }
 
     // ------------------------------------------------------------ Barre d'outils
@@ -477,8 +477,10 @@ internal sealed class Editor
         var button = MathF.Round(lineH + Tip.R(8f));
         var gap = Tip.R(2f);
         var edge = Tip.R(8f);
-        var height = MathF.Round(button + Tip.R(12f));
-        var axis = MathF.Round(height / 2f);
+        // Le même vide au-dessus et au-dessous des boutons.
+        var margin = MathF.Round(Tip.R(6f));
+        var height = button + margin * 2f;
+        var axis = height / 2f;
         var sizeText = $"{Math.Clamp(Cfg.GridSize, 4f, 128f):0} px";
         var sizeW = MathF.Round(ImGui.CalcTextSize("128 px").X);
         var finish = "Terminer";
@@ -504,7 +506,7 @@ internal sealed class Editor
             var origin = ImGui.GetWindowPos();
             toolbar = Box.At(origin, ImGui.GetWindowSize());
             var drawList = ImGui.GetWindowDrawList();
-            var buttonY = MathF.Round(axis - button / 2f);
+            var buttonY = margin;
             var x = edge;
 
             if (Tool("##grille", FontAwesomeIcon.Th, ref x, buttonY, button, Cfg.Grid, "Grille"))
@@ -520,9 +522,7 @@ internal sealed class Editor
                 if (Tool("##moins", FontAwesomeIcon.Minus, ref x, buttonY, button, false, "Carreaux plus petits"))
                     Flip(() => Cfg.GridSize = Math.Clamp(Cfg.GridSize - 4f, 4f, 128f));
                 x += Tip.R(6f);
-                var textW = ImGui.CalcTextSize(sizeText).X;
-                var textPos = new Vector2(x + (sizeW - textW) / 2f, axis - CapMiddle());
-                drawList.AddText(origin + new Vector2(MathF.Round(textPos.X), MathF.Round(textPos.Y)),
+                drawList.AddText(Tip.CenterText(origin + new Vector2(x, 0f), origin + new Vector2(x + sizeW, height), sizeText),
                                  Col(Cfg.Grid ? TextMain : TextDim), sizeText);
                 x += sizeW + Tip.R(6f);
                 if (Tool("##plus", FontAwesomeIcon.Plus, ref x, buttonY, button, false, "Carreaux plus grands"))
@@ -543,7 +543,7 @@ internal sealed class Editor
 
             x = Divider(drawList, origin, x, divider, axis, button);
 
-            ImGui.SetCursorPos(new Vector2(x, MathF.Round(axis - ImGui.GetFrameHeight() / 2f)));
+            ImGui.SetCursorPos(new Vector2(x, Tip.Snap(axis - ImGui.GetFrameHeight() / 2f)));
             if (Button("##terminer", finish, Accent, primary: true, width: finishW))
                 Toggle(false);
         }
