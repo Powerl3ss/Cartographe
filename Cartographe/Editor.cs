@@ -465,8 +465,8 @@ internal sealed class Editor
         var size = ImGui.CalcTextSize(text) + pad * 2f;
         var min = new Vector2(MathF.Round(alignRight ? at.X - size.X : at.X), MathF.Round(at.Y));
         var max = min + new Vector2(MathF.Round(size.X), MathF.Round(size.Y));
-        drawList.AddRectFilled(min, max, Col(Tip.Background));
-        drawList.AddRect(min, max, Col(Tip.Border), 0f, ImDrawFlags.None, 1f);
+        drawList.AddRectFilled(min, max, Col(Tip.Background), Tip.PillRadius);
+        drawList.AddRect(min, max, Col(Tip.Border), Tip.PillRadius, ImDrawFlags.None, 1f);
         drawList.AddText(Tip.CenterText(min, max, text), Col(textColor), text);
     }
 
@@ -494,7 +494,7 @@ internal sealed class Editor
         ImGui.SetNextWindowPos(viewport.Pos + new Vector2(viewport.Size.X / 2f, 56f * S), ImGuiCond.FirstUseEver, new Vector2(0.5f, 0f));
         ImGui.SetNextWindowSize(new Vector2(width, height), ImGuiCond.Always);
         using var style = ImRaii.PushStyle(ImGuiStyleVar.WindowPadding, Vector2.Zero)
-                                .Push(ImGuiStyleVar.WindowRounding, 0f)
+                                .Push(ImGuiStyleVar.WindowRounding, Tip.WindowRadius)
                                 .Push(ImGuiStyleVar.WindowBorderSize, 1f)
                                 .Push(ImGuiStyleVar.WindowMinSize, Vector2.One);
         using var colors = ImRaii.PushColor(ImGuiCol.WindowBg, Tip.Background)

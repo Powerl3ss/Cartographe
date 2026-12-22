@@ -23,6 +23,7 @@ internal sealed class SettingsWindow(Plugin plugin) : SettingsPanel("Cartographe
             case 1: Layouts(); break;
             case 2: Windows(); break;
             default:
+                ThemeRows();
                 Group("Mode placement");
                 Percent("Voile sur l'écran", "Assombrit le jeu pendant le placement. À 0, aucun voile.", Cfg.Dim, D.Dim, 0f, 60f, v => Cfg.Dim = v);
                 Percent("Opacité de la grille", "Plus la valeur est haute, plus les lignes se voient.", Cfg.GridOpacity, D.GridOpacity, 10f, 100f, v => Cfg.GridOpacity = v);

@@ -35,8 +35,13 @@ public sealed class Layout
 }
 
 [Serializable]
-public sealed class Configuration : IPluginConfiguration
+public sealed class Configuration : IPluginConfiguration, IThemeConfig
 {
+    // --- Thème (voir ThemeLink) ---
+    public string ThemeName { get; set; } = "Carbone";
+    public bool ThemeAlone { get; set; }
+    public long ThemeStamp { get; set; }
+
     public int Version { get; set; } = 1;
 
     // --- Placement ---
@@ -66,6 +71,7 @@ public sealed class Configuration : IPluginConfiguration
 
 public sealed class Plugin : IDalamudPlugin
 {
+    private readonly ThemeLink theme;
     [PluginService] internal static IDalamudPluginInterface Pi { get; private set; } = null!;
     [PluginService] internal static ICommandManager Commands { get; private set; } = null!;
     [PluginService] internal static IAddonLifecycle Addons { get; private set; } = null!;
@@ -88,6 +94,7 @@ public sealed class Plugin : IDalamudPlugin
     {
         Config = Pi.GetPluginConfig() as Configuration ?? new();
         Tip.Fonts.Init(Pi.UiBuilder.FontAtlas);
+        theme = new ThemeLink(Pi, Config, Save);
         Editor = new Editor(this);
         settings = new SettingsWindow(this);
         windows.AddWindow(settings);
@@ -157,6 +164,7 @@ public sealed class Plugin : IDalamudPlugin
 
     public void Dispose()
     {
+        theme.Dispose();
         Tip.Fonts.Dispose();
         Addons.UnregisterListener(AddonEvent.PostSetup, HudEditor, OnHudEditorOpened);
         Addons.UnregisterListener(AddonEvent.PreFinalize, HudEditor, OnHudEditorClosed);
