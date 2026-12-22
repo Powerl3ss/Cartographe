@@ -114,7 +114,7 @@ public sealed class Plugin : IDalamudPlugin
 
     private void Draw()
     {
-        // Le mode placement se dessine avant les réglages pour que la roue reste au-dessus de ses repères.
+        // Le mode placement se dessine avant les réglages pour qu'ils restent au-dessus de ses repères.
         Editor.Draw();
         windows.Draw();
         Editor.DrawLast();

@@ -74,7 +74,7 @@ internal sealed class Editor
         selected = null;
         menuTarget = null;
         originals.Clear();
-        // En entrant dans l'éditeur, la roue des réglages s'efface pour laisser tout l'écran aux fenêtres.
+        // En entrant dans l'éditeur, la fenêtre de réglages s'efface pour laisser tout l'écran aux fenêtres.
         if (Active) plugin.CloseSettings();
     }
 
