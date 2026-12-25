@@ -465,8 +465,8 @@ internal sealed class Editor
         var size = ImGui.CalcTextSize(text) + pad * 2f;
         var min = new Vector2(MathF.Round(alignRight ? at.X - size.X : at.X), MathF.Round(at.Y));
         var max = min + new Vector2(MathF.Round(size.X), MathF.Round(size.Y));
-        drawList.AddRectFilled(min, max, Col(Tip.Background), Tip.PillRadius);
-        drawList.AddRect(min, max, Col(Tip.Border), Tip.PillRadius, ImDrawFlags.None, 1f);
+        drawList.AddRectFilled(min, max, Col(Tip.Background), Tip.TagRadius);
+        drawList.AddRect(min, max, Col(Tip.Border), Tip.TagRadius, ImDrawFlags.None, 1f);
         drawList.AddText(Tip.CenterText(min, max, text), Col(textColor), text);
     }
 
